@@ -58,10 +58,10 @@ WHERE CustomerID=1;
 
 In general, is good to remember that text has to be inserted in quotes, numbers not. 
 
-Operators in condition
-
-= 	Equal  
-<> 	Not equal. Note: In some versions of SQL this operator may be written as !=   
+Operators in condition  
+    
+= 	Equal    
+<> 	Not equal. Note: In some versions of SQL this operator may be written as !=     
 > 	Greater than  
 < 	Less than  
 >= 	Greater than or equal  
@@ -72,8 +72,8 @@ IN 	To specify multiple possible values for a column
 
 Operators can be combined: 
 
-`SELECT * FROM Customers`
-`WHERE Country='Germany' AND (City='Berlin' OR City='München');`
+`SELECT * FROM Customers
+WHERE Country='Germany' AND (City='Berlin' OR City='München');`
 
 
 
