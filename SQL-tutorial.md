@@ -59,16 +59,15 @@ WHERE CustomerID=1;
 In general, is good to remember that text has to be inserted in quotes, numbers not. 
 
 Operators in condition  
-    
-* = 	Equal    
-* <> 	Not equal. Note: In some versions of SQL this operator may be written as !=     
-* > 	Greater than  
-* < 	Less than  
-* >= 	Greater than or equal  
-* <= 	Less than or equal  
-* BETWEEN Between an inclusive range  
-* LIKE 	Search for a pattern  
-* IN 	To specify multiple possible values for a column  
+* = 	Equal
+* <> 	Not equal. Note: In some versions of SQL this operator may be written as !=
+* > 	Greater than
+* < 	Less than
+* >= 	Greater than or equal
+* <= 	Less than or equal
+* BETWEEN Between an inclusive range
+* LIKE 	Search for a pattern
+* IN 	To specify multiple possible values for a column
 
 Operators can be combined: 
 
