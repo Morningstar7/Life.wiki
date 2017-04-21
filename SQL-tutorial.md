@@ -31,6 +31,52 @@ Return distinct (different) values from a table
 `SELECT DISTINCT column1, column2, ...`
 `FROM table_name; `
 
+Return the number of different (distinct) Country
+
+`SELECT COUNT(DISTINCT Country) FROM Customers; `
+
+Since the above doesn't work for firefox and IE, a workaround is:
+
+`SELECT Count(*) AS DistinctCountries
+FROM (SELECT DISTINCT Country FROM Customers);`
+
+### WHERE
+
+WHERE is used to filter records which respects a condition 
+
+`SELECT column1, column2, ...
+FROM table_name
+WHERE condition;`
+
+Example
+
+SELECT * FROM Customers
+WHERE Country='Mexico';
+
+SELECT * FROM Customers
+WHERE CustomerID=1;
+
+In general, is good to remember that text has to be inserted in quotes, numbers not. 
+
+Operators in condition
+
+= 	Equal  
+<> 	Not equal. Note: In some versions of SQL this operator may be written as !=   
+> 	Greater than  
+< 	Less than  
+>= 	Greater than or equal  
+<= 	Less than or equal  
+BETWEEN Between an inclusive range  
+LIKE 	Search for a pattern  
+IN 	To specify multiple possible values for a column  
+
+Operators can be combined: 
+
+`SELECT * FROM Customers`
+`WHERE Country='Germany' AND (City='Berlin' OR City='München');`
+
+
+
 
 
 
