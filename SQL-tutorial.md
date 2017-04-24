@@ -166,6 +166,10 @@ EXAMPLE:
 
 `SELECT TOP 3 * FROM Customers;`
 
+`SELECT TOP 50 PERCENT * FROM Customers;`
+
+`SELECT TOP 3 * FROM Customers
+WHERE Country='Germany';`
 
 MySQL Syntax:
 
@@ -179,6 +183,10 @@ EXAMPLE:
 `SELECT * FROM Customers
 LIMIT 3;`
 
+`SELECT * FROM Customers
+WHERE Country='Germany'
+LIMIT 3;`
+
 Oracle Syntax:
 
 `SELECT column_name(s)
@@ -190,3 +198,45 @@ EXAMPLE:
 `SELECT * FROM Customers
 WHERE ROWNUM <= 3;`
 
+`SELECT * FROM Customers
+WHERE Country='Germany' AND ROWNUM <= 3;`
+
+### SQL MIN() and MAX() Functions
+
+The MIN() function returns the smallest value of the selected column.
+
+The MAX() function returns the largest value of the selected column.
+
+MIN() Syntax
+
+`SELECT MIN(column_name)
+FROM table_name
+WHERE condition;`
+
+MAX() Syntax
+
+`SELECT MAX(column_name)
+FROM table_name
+WHERE condition;`
+
+SQL COUNT(), AVG() and SUM() Functions
+
+The COUNT() function returns the number of rows that matches a specified criteria.
+
+`SELECT COUNT(column_name)
+FROM table_name
+WHERE condition;`
+
+The AVG() function returns the average value of a numeric column.
+
+
+`SELECT AVG(column_name)
+FROM table_name
+WHERE condition;`
+
+The SUM() function returns the total sum of a numeric column.
+
+
+`SELECT SUM(column_name)
+FROM table_name
+WHERE condition;`
