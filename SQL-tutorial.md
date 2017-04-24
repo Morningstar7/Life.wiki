@@ -278,10 +278,46 @@ In MS Access and SQL Server you can also use:
 [charlist] - Defines sets and ranges of characters to match
 [^charlist] or [!charlist] - Defines sets and ranges of characters NOT to match
 
-Examples
+EXAMPLES
 
-SELECT * FROM Customers
-WHERE City LIKE '[bsp]%';
+The following SQL statement selects all customers with a City starting with "b", "s", or "p":
+
+`SELECT * FROM Customers
+WHERE City LIKE '[bsp]%';`
+
+The following SQL statement selects all customers with a City starting with "a", "b", or "c":
+
+`SELECT * FROM Customers
+WHERE City LIKE '[a-c]%';`
+
+### IN Operator
+
+IN Operator allows to specify multiple values in a WHERE clause.
+
+The IN operator is a shorthand for multiple OR conditions.
+
+SYNTAX
+
+`SELECT column_name(s)
+FROM table_name
+WHERE column_name IN (value1, value2, ...);`
+
+or:
+
+`SELECT column_name(s)
+FROM table_name
+WHERE column_name IN (SELECT STATEMENT);`
+
+
+EXAMPLE
+
+The following SQL statement selects all customers that are from the same countries as the suppliers:
+
+`SELECT * FROM Customers
+WHERE Country IN (SELECT Country FROM Suppliers);`
+
+
+
 
 
 
