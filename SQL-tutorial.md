@@ -327,9 +327,10 @@ WHERE column_name BETWEEN value1 AND value2;`
 
 ### Aliases
 
-SQL aliases are used to give a table, or a column in a table, a temporary name.
-Aliases are often used to make column names more readable.
-An alias only exists for the duration of the query.
+SQL aliases are used to give a table, or a column in a table, a temporary name.  
+Aliases are often used to make column names more readable.  
+An alias only exists for the duration of the query.  
+It requires double quotation marks or square brackets if the alias name contains spaces:
 
 Alias Column Syntax
 
@@ -340,4 +341,45 @@ Alias Table Syntax
 
 `SELECT column_name(s)
 FROM table_name AS alias_name;`
+
+Alias for columns EXAMPLE
+
+The following SQL statement creates an alias named "Address" that combine four columns (Address, PostalCode, City and Country):
+
+`SELECT CustomerName, Address + ', ' + PostalCode + ' ' + City + ', ' + Country AS Address
+FROM Customers;`
+
+Note: To get the SQL statement above to work in MySQL use the following:
+
+`SELECT CustomerName, CONCAT(Address,', ',PostalCode,', ',City,', ',Country) AS Address
+FROM Customers;`
+
+Alias for tables example
+
+The following SQL statement selects all the orders from the customer with CustomerID=4 (Around the Horn). We use the "Customers" and "Orders" tables, and give them the table aliases of "c" and "o" respectively (Here we use aliases to make the SQL shorter):
+
+`SELECT o.OrderID, o.OrderDate, c.CustomerName
+FROM Customers AS c, Orders AS o
+WHERE c.CustomerName="Around the Horn" AND c.CustomerID=o.CustomerID;`
+
+
+### JOIN
+
+A JOIN clause is used to combine rows from two or more tables, based on a related column between them.
+
+Example
+
+`SELECT Orders.OrderID, Customers.CustomerName, Orders.OrderDate
+FROM Orders
+INNER JOIN Customers ON Orders.CustomerID=Customers.CustomerID;`
+
+Different Types of SQL JOINs
+
+Here are the different types of the JOINs in SQL:
+
+(INNER) JOIN: Returns records that have matching values in both tables   
+LEFT (OUTER) JOIN: Return all records from the left table, and the matched records from the right table    
+RIGHT (OUTER) JOIN: Return all records from the right table, and the matched records from the left table     
+FULL (OUTER) JOIN: Return all records when there is a match in either left or right table    
+SQL INNER JOIN  SQL LEFT JOIN  SQL RIGHT JOIN  SQL FULL OUTER JOIN     
 
