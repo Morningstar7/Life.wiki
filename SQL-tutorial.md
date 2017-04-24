@@ -94,8 +94,37 @@ If you are adding values for all the columns of the table, you do not need to sp
 `INSERT INTO table_name
 VALUES (value1, value2, value3, ...);`
 
+### NULL Values
+
+A field with a NULL value is a field with no value.
+If a field in a table is optional, it is possible to insert a new record or update a record without adding a value to this field.
+
+To Test for NULL Values:
+
+`SELECT column_names
+FROM table_name
+WHERE column_name IS NULL;`
+
+`SELECT column_names
+FROM table_name
+WHERE column_name IS NOT NULL;`
 
 
+###UPDATE
+
+The UPDATE statement is used to modify the existing records in a table.
+
+`UPDATE table_name
+SET column1 = value1, column2 = value2, ...
+WHERE condition;`
+
+If you omit the WHERE clause, all records in the table will be updated!
+
+Update multiple records:
+
+`UPDATE Customers
+SET ContactName='Juan'
+WHERE Country='Mexico';`
 
 
 
