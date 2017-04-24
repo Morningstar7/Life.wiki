@@ -82,7 +82,7 @@ The ORDER BY keyword is used to sort the result-set in ascending or descending o
 FROM table_name
 ORDER BY column1, column2, ... ASC|DESC;` (Default is ASC) 
 
-### INSERT TO
+### INSERT INTO
 
 INSERT INTO statement is used to insert new records in a table.
 
