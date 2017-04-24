@@ -110,7 +110,7 @@ FROM table_name
 WHERE column_name IS NOT NULL;`
 
 
-###UPDATE
+### UPDATE
 
 The UPDATE statement is used to modify the existing records in a table.
 
