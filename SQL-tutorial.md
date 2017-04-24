@@ -137,10 +137,56 @@ Delete all records
 
 `DELETE FROM table_name;`
 
+
+INSERT INTO - inserts new data into a database
+
+CREATE DATABASE - creates a new database
+
+ALTER DATABASE - modifies a database
+
+CREATE TABLE - creates a new table
+
+
 or
 
 `DELETE * FROM table_name;`
 
 ### TOP, LIMIT or ROWNUM Clause
 
+The SELECT TOP clause is useful on large tables with thousands of records. Returning a large number of records can impact on performance.
+Not all database systems support the SELECT TOP clause. MySQL supports the LIMIT clause to select a limited number of records, while Oracle uses ROWNUM.
+
+SQL Server / MS Access Syntax:
+
+`SELECT TOP number|percent column_name(s)
+FROM table_name
+WHERE condition;`
+
+EXAMPLE:
+
+`SELECT TOP 3 * FROM Customers;`
+
+
+MySQL Syntax:
+
+`SELECT column_name(s)
+FROM table_name
+WHERE condition
+LIMIT number;`
+
+EXAMPLE:
+
+`SELECT * FROM Customers
+LIMIT 3;`
+
+Oracle Syntax:
+
+`SELECT column_name(s)
+FROM table_name
+WHERE ROWNUM <= number;`
+
+EXAMPLE:
+
+`SELECT * FROM Customers
+WHERE ROWNUM <= 3;`
 
