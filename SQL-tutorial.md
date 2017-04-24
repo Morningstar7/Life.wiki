@@ -308,7 +308,6 @@ or:
 FROM table_name
 WHERE column_name IN (SELECT STATEMENT);`
 
-
 EXAMPLE
 
 The following SQL statement selects all customers that are from the same countries as the suppliers:
@@ -316,8 +315,29 @@ The following SQL statement selects all customers that are from the same countri
 `SELECT * FROM Customers
 WHERE Country IN (SELECT Country FROM Suppliers);`
 
+BETWEEN Operator
 
+The BETWEEN operator selects values within a given range. The values can be numbers, text, or dates.
 
+The BETWEEN operator is inclusive: begin and end values are included. 
 
+`SELECT column_name(s)
+FROM table_name
+WHERE column_name BETWEEN value1 AND value2;`
 
+### Aliases
+
+SQL aliases are used to give a table, or a column in a table, a temporary name.
+Aliases are often used to make column names more readable.
+An alias only exists for the duration of the query.
+
+Alias Column Syntax
+
+`SELECT column_name AS alias_name
+FROM table_name;`
+
+Alias Table Syntax
+
+`SELECT column_name(s)
+FROM table_name AS alias_name;`
 
