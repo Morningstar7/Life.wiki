@@ -44,7 +44,8 @@ FROM (SELECT DISTINCT Country FROM Customers);`
 
 WHERE is used to filter records which respects a condition 
 
-`SELECT column1, column2, ...
+`SELECT column1, column2, ...`COUNT() Syntax
+
 FROM table_name
 WHERE condition;`
 
@@ -81,6 +82,7 @@ The ORDER BY keyword is used to sort the result-set in ascending or descending o
 `SELECT column1, column2, ...
 FROM table_name
 ORDER BY column1, column2, ... ASC|DESC;` (Default is ASC) 
+`COUNT() Syntax
 
 ### INSERT INTO
 
@@ -147,7 +149,8 @@ ALTER DATABASE - modifies a database
 CREATE TABLE - creates a new table
 
 
-or
+or`COUNT() Syntax
+
 
 `DELETE * FROM table_name;`
 
@@ -223,20 +226,21 @@ SQL COUNT(), AVG() and SUM() Functions
 
 The COUNT() function returns the number of rows that matches a specified criteria.
 
-`SELECT COUNT(column_name)
-FROM table_name
-WHERE condition;`
+`SELECT COUNT(column_name)  
+FROM table_name  
+WHERE condition;`  
 
 The AVG() function returns the average value of a numeric column.
 
 
-`SELECT AVG(column_name)
-FROM table_name
-WHERE condition;`
+`SELECT AVG(column_name)  
+FROM table_name  
+WHERE condition;`  
 
 The SUM() function returns the total sum of a numeric column.
 
 
-`SELECT SUM(column_name)
-FROM table_name
-WHERE condition;`
+`SELECT SUM(column_name)  
+FROM table_name  
+WHERE condition;`  
+
