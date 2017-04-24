@@ -381,5 +381,68 @@ Here are the different types of the JOINs in SQL:
 LEFT (OUTER) JOIN: Return all records from the left table, and the matched records from the right table    
 RIGHT (OUTER) JOIN: Return all records from the right table, and the matched records from the left table     
 FULL (OUTER) JOIN: Return all records when there is a match in either left or right table    
-SQL INNER JOIN  SQL LEFT JOIN  SQL RIGHT JOIN  SQL FULL OUTER JOIN     
+
+### UNION Operator
+
+The UNION operator is used to combine the result-set of two or more SELECT statements.
+
+* Each SELECT statement within UNION must have the same number of columns
+* The columns must also have similar data types
+* The columns in each SELECT statement must also be in the same order
+
+UNION Syntax
+
+`SELECT column_name(s) FROM table1
+UNION
+SELECT column_name(s) FROM table2;`
+
+UNION ALL Syntax
+
+The UNION operator selects only distinct values by default. To allow duplicate values, use UNION ALL:
+
+`SELECT column_name(s) FROM table1
+UNION ALL
+SELECT column_name(s) FROM table2;`
+
+Note: The column names in the result-set are usually equal to the column names in the first SELECT statement in the UNION.
+
+### GROUP BY Statement
+
+The GROUP BY statement is often used with aggregate functions (COUNT, MAX, MIN, SUM, AVG) to group the result-set by one or more columns.
+
+`GROUP BY Syntax
+SELECT column_name(s)
+FROM table_name
+WHERE condition
+GROUP BY column_name(s)
+ORDER BY column_name(s);`
+
+### SQL HAVING Clause
+
+The HAVING clause was added to SQL because the WHERE keyword could not be used with aggregate functions.
+
+HAVING Syntax  
+
+`SELECT column_name(s)
+FROM table_name
+WHERE condition
+GROUP BY column_name(s)
+HAVING condition
+ORDER BY column_name(s);`
+
+### EXISTS Operator
+
+The SQL EXISTS Operator
+The EXISTS operator is used to test for the existence of any record in a subquery.
+
+The EXISTS operator returns true if the subquery returns one or more records.
+
+`EXISTS Syntax
+SELECT column_name(s)
+FROM table_name
+WHERE EXISTS
+(SELECT column_name FROM table_name WHERE condition);`
+
+### ANY and ALL Operators
+
 
