@@ -126,5 +126,21 @@ Update multiple records:
 SET ContactName='Juan'
 WHERE Country='Mexico';`
 
+### DELETE
+
+The DELETE statement is used to delete existing records in a table.
+
+`DELETE FROM table_name
+WHERE condition;`
+
+Delete all records
+
+`DELETE FROM table_name;`
+
+or
+
+`DELETE * FROM table_name;`
+
+### TOP, LIMIT or ROWNUM Clause
 
 
