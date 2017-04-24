@@ -265,4 +265,23 @@ WHERE CustomerName LIKE '_r%'	Finds any values that have "r" in the second posit
 WHERE CustomerName LIKE 'a_%_%'	Finds any values that starts with "a" and are at least 3 characters in length  
 WHERE ContactName LIKE 'a%o'	Finds any values that starts with "a" and ends with "o"  
 
+Examples
+
+`SELECT * FROM Customers
+WHERE City LIKE 'ber%';`
+
+`SELECT * FROM Customers
+WHERE City LIKE '_erlin';`
+
+In MS Access and SQL Server you can also use:
+
+[charlist] - Defines sets and ranges of characters to match
+[^charlist] or [!charlist] - Defines sets and ranges of characters NOT to match
+
+Examples
+
+SELECT * FROM Customers
+WHERE City LIKE '[bsp]%';
+
+
 
