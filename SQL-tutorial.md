@@ -50,11 +50,11 @@ WHERE condition;`
 
 Example
 
-SELECT * FROM Customers
-WHERE Country='Mexico';
+`SELECT * FROM Customers
+WHERE Country='Mexico';`
 
-SELECT * FROM Customers
-WHERE CustomerID=1;
+`SELECT * FROM Customers
+WHERE CustomerID=1;`
 
 In general, is good to remember that text has to be inserted in quotes, numbers not. 
 
