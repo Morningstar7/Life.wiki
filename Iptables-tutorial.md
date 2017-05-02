@@ -92,6 +92,15 @@ This example shows how to block all connections from the IP address 10.10.10.10.
 
 `iptables -A INPUT -s 10.10.10.10 -j DROP`
 
+In this example: 
+
+* -A specifies the command to append rules to the existing chain   
+* -s specifies the source
+* -j specified the target rule
+
+
+
+
 ### Connections from a range of IP addresses
 
 This example shows how to block all of the IP addresses in the 10.10.10.0/24 network range. You can use a netmask or standard slash notation to specify the range of IP addresses.
