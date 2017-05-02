@@ -82,9 +82,9 @@ Rejecting the connection:
 
 ## Allowing or Blocking Specific Connections
 
-With your policy chains configured, you can now configure iptables to allow or block specific addresses, address ranges, and ports. In these examples, we’ll set the connections to DROP, but you can switch them to ACCEPT or REJECT, depending on your needs and how you configured your policy chains.
+With policy chains configured, it's now possible to configure iptables to allow or block specific addresses, address ranges, and ports. In these examples, connections are set to DROP, but can be switched to ACCEPT or REJECT, depending on needs and how policy chains are configured.
 
-Note: In these examples, we’re going to use iptables -A to append rules to the existing chain. iptables starts at the top of its list and goes through each rule until it finds one that it matches. If you need to insert a rule above another, you can use iptables -I [chain] [number] to specify the number it should be in the list.
+Note: In these examples, iptables -A it's used to append rules to the existing chain. iptables starts at the top of its list and goes through each rule until it finds one that it matches. If there's need to insert a rule above another, it's possible to use iptables -I [chain] [number] to specify the number it should be in the list.
 
 ### Connections from a single IP address
 
