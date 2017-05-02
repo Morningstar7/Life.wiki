@@ -1,24 +1,26 @@
 # IPtables
 
-Iptables is an extremely flexible firewall utility built for Linux operating systems. 
-
-Iptables is a command-line firewall utility that uses policy chains to allow or block traffic. When a connection tries to establish itself on your system, iptables looks for a rule in its list to match it to. If it doesn’t find one, it resorts to the default action.
+Iptables is a command-line firewall utility that uses policy chains to allow or block traffic. When a connection tries to establish itself on a system, iptables looks for a rule in its list to match it to. If it doesn’t find one, it resorts to the default action.
 
 iptables almost always comes pre-installed on any Linux distribution. To update/install it, just retrieve the iptables package:
 
 `sudo apt-get install iptables`
 
-There are GUI alternatives to iptables like Firestarter, but iptables isn’t really that hard once you have a few commands down. You want to be extremely careful when configuring iptables rules, particularly if you’re SSH’d into a server, because one wrong command can permanently lock you out until it’s manually fixed at the physical machine.
+There are GUI alternatives to iptables like Firestarter. 
+
+### Caution
+
+Configuring iptables rules has to be done very carefully, particularly when SSH-ing a server because one wrong command can permanently lock a user out until it’s manually fixed at the physical machine.
 
 ## Type of chains
 
 iptables uses three different chains: input, forward, and output.
 
-**Input** – This chain is used to control the behavior for incoming connections. For example, if a user attempts to SSH into your PC/server, iptables will attempt to match the IP address and port to a rule in the input chain.
+**Input** – This chain is used to control the behavior for incoming connections. For example, if a user attempts to SSH into a PC/server, iptables will attempt to match the IP address and port to a rule in the input chain.
 
-**Forward** – This chain is used for incoming connections that aren’t actually being delivered locally. Think of a router – data is always being sent to it but rarely actually destined for the router itself; the data is just forwarded to its target. Unless you’re doing some kind of routing, NATing, or something else on your system that requires forwarding, you won’t even use this chain.
+**Forward** – This chain is used for incoming connections that aren’t actually being delivered locally (e.g. a router). Unless when doing some kind of routing, NATing, or something else that requires forwarding, this chain is not used. 
 
-There’s one sure-fire way to check whether or not your system uses/needs the forward chain:
+There’s one sure-fire way to check whether or not a system uses/needs the forward chain:
 
 `iptables -L -v`
 
@@ -26,31 +28,29 @@ There’s one sure-fire way to check whether or not your system uses/needs the f
 
 The screenshot above is of a server that’s been running for a few weeks and has no restrictions on incoming or outgoing connections. As you can see, the input chain has processed 11GB of packets and the output chain has processed 17GB. The forward chain, on the other hand, has not needed to process a single packet. This is because the server isn’t doing any kind of forwarding or being used as a pass-through device.
 
-**Output** – This chain is used for outgoing connections. For example, if you try to ping howtogeek.com, iptables will check its output chain to see what the rules are regarding ping and howtogeek.com before making a decision to allow or deny the connection attempt.
+**Output** – This chain is used for outgoing connections. For example, when trying to ping a website, iptables will check its output chain to see what the rules are regarding ping and the website before making a decision to allow or deny the connection attempt.
 
 #### The caveat
 
-Even though pinging an external host seems like something that would only need to traverse the output chain, keep in mind that to return the data, the input chain will be used as well. When using iptables to lock down your system, remember that a lot of protocols will require two-way communication, so both the input and output chains will need to be configured properly. SSH is a common protocol that people forget to allow on both chains.
+Even though pinging an external host seems like something that would only need to traverse the output chain,  to return the data, the input chain will be used as well. When using iptables to lock down a system, lot of protocols will require two-way communication, so both the input and output chains will need to be configured properly. SSH is a common protocol that people forget to allow on both chains.
 
 ## Policy chain default behavior
 
-efore going in and configuring specific rules, you’ll want to decide what you want the default behavior of the three chains to be. In other words, what do you want iptables to do if the connection doesn’t match any existing rules?
-
-To see what your policy chains are currently configured to do with unmatched traffic, run the iptables -L command.
+To see what policy chains are currently configured to do with unmatched traffic, run the iptables -L command.
 
 ![](https://www.howtogeek.com/wp-content/uploads/2013/12/x3-policy-setting.jpg.pagespeed.gp+jp+jw+pj+ws+js+rj+rp+rw+ri+cp+md.ic.Ne1qDs16-5.jpg)
 
-As you can see, we also used the grep command to give us cleaner output. In that screenshot, our chains are currently figured to accept traffic.
+The grep command has been used to give us cleaner output. In that screenshot, chains are currently figured to accept traffic.
 
-More times than not, you’ll want your system to accept connections by default. Unless you’ve changed the policy chain rules previously, this setting should already be configured. Either way, here’s the command to accept connections by default:
+A system is often wanted to accept connections by default.  Unless the policy chain rules have been changed previously, this setting should already be configured. Either way, here’s the command to accept connections by default:
 
 `iptables --policy INPUT ACCEPT`      
 `iptables --policy OUTPUT ACCEPT`    
 `iptables --policy FORWARD ACCEPT`    
 
-By defaulting to the accept rule, you can then use iptables to deny specific IP addresses or port numbers, while continuing to accept all other connections. We’ll get to those commands in a minute.
+By defaulting to the accept rule, iptables can be used to deny specific IP addresses or port numbers, while continuing to accept all other connections.
 
-If you would rather deny all connections and manually specify which ones you want to allow to connect, you should change the default policy of your chains to drop. Doing this would probably only be useful for servers that contain sensitive information and only ever have the same IP addresses connect to them.
+If all connections are wanted to be denied, it can be manually specified which ones are allowed to connect by changing the default policy of the chains to drop. Doing this would probably only be useful for servers that contain sensitive information and only ever have the same IP addresses connect to them.
 
 `iptables --policy INPUT DROP`   
 `iptables --policy OUTPUT DROP`   
@@ -58,13 +58,13 @@ If you would rather deny all connections and manually specify which ones you wan
 
 ## Connection-specific Responses
 
-With your default chain policies configured, you can start adding rules to iptables so it knows what to do when it encounters a connection from or to a particular IP address or port. In this guide, we’re going to go over the three most basic and commonly used “responses”.
+With default chain policies configured, it's possible to start adding rules to iptables so it knows what to do when it encounters a connection from or to a particular IP address or port. Three most basic and commonly used “responses” are:
 
 Accept – Allow the connection.
 
-Drop – Drop the connection, act like it never happened. This is best if you don’t want the source to realize your system exists.
+Drop – Drop the connection, act like it never happened. This is best if the source is wanted to do not realize the system exists.
 
-Reject – Don’t allow the connection, but send back an error. This is best if you don’t want a particular source to connect to your system, but you want them to know that your firewall blocked them.
+Reject – Don’t allow the connection, but send back an error.  This is best if the source is wanted to do not connect the system but sending back an answer 
 
 The best way to show the difference between these three rules is to show what it looks like when a PC tries to ping a Linux machine with iptables configured for each one of these settings.
 
