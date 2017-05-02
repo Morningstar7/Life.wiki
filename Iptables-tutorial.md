@@ -22,3 +22,5 @@ There’s one sure-fire way to check whether or not your system uses/needs the f
 
 `iptables -L -v`
 
+![](https://www.howtogeek.com/wp-content/uploads/2013/12/x2-packets-processed.jpg.pagespeed.gp+jp+jw+pj+ws+js+rj+rp+rw+ri+cp+md.ic.lkpdv2BXzd.jpg)
+
