@@ -96,23 +96,23 @@ This example shows how to block all connections from the IP address 10.10.10.10.
 
 This example shows how to block all of the IP addresses in the 10.10.10.0/24 network range. You can use a netmask or standard slash notation to specify the range of IP addresses.
 
-    `iptables -A INPUT -s 10.10.10.0/24 -j DROP`
+`iptables -A INPUT -s 10.10.10.0/24 -j DROP`
 
 or
 
-    `iptables -A INPUT -s 10.10.10.0/255.255.255.0 -j DROP`
+`iptables -A INPUT -s 10.10.10.0/255.255.255.0 -j DROP`
 
 ### Connections to a specific port
 
 This example shows how to block SSH connections from 10.10.10.10.
 
-    `iptables -A INPUT -p tcp --dport ssh -s 10.10.10.10 -j DROP`
+`iptables -A INPUT -p tcp --dport ssh -s 10.10.10.10 -j DROP`
 
 You can replace “ssh” with any protocol or port number. The -p tcp part of the code tells iptables what kind of connection the protocol uses.  If you were blocking a protocol that uses UDP rather than TCP, then -p udp would be necessary instead.
 
 This example shows how to block SSH connections from any IP address.
 
-    `iptables -A INPUT -p tcp --dport ssh -j DROP`
+`iptables -A INPUT -p tcp --dport ssh -j DROP`
 
 ## Connection States
 
@@ -130,24 +130,24 @@ The changes that you make to your iptables rules will be scrapped the next time 
 
 Ubuntu:
 
-   ` sudo /sbin/iptables-save`
+`sudo /sbin/iptables-save`
 
 Red Hat / CentOS:
 
-    `/sbin/service iptables save`
+`/sbin/service iptables save`
 
 Or
 
-    `/etc/init.d/iptables save`
+`/etc/init.d/iptables save`
 
 ## Other Commands
 
 List the currently configured iptables rules:
 
-  `iptables -L`
+`iptables -L`
 
 Adding the -v option will give you packet and byte information, and adding -n will list everything numerically. In other words – hostnames, protocols, and networks are listed as numbers.
 
 To clear all the currently configured rules, you can issue the flush command.
 
-    `iptables -F`
+`iptables -F`
