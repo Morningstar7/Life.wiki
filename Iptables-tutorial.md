@@ -117,7 +117,7 @@ This example shows how to block SSH connections from 10.10.10.10.
 
 `iptables -A INPUT -p tcp --dport ssh -s 10.10.10.10 -j DROP`
 
-You can replace “ssh” with any protocol or port number. The -p tcp part of the code tells iptables what kind of connection the protocol uses.  If you were blocking a protocol that uses UDP rather than TCP, then -p udp would be necessary instead.
+“ssh” can be replaced with any protocol or port number. The -p tcp part of the code tells iptables what kind of connection the protocol uses.  If a protocol that uses UDP it's wanted to be blocked, rather than TCP, then -p udp would be necessary instead.
 
 This example shows how to block SSH connections from any IP address.
 
@@ -125,9 +125,9 @@ This example shows how to block SSH connections from any IP address.
 
 ## Connection States
 
-As we mentioned earlier, a lot of protocols are going to require two-way communication. For example, if you want to allow SSH connections to your system, the input and output chains are going to need a rule added to them. But, what if you only want SSH coming into your system to be allowed? Won’t adding a rule to the output chain also allow outgoing SSH attempts?
+As we mentioned earlier, a lot of protocols are going to require two-way communication. For example,if SSH are wanted to be allowed to the system, the input and output chains are going to need a rule added to them. But, what if only SSH coming into your system are wanted to be allowed? Won’t adding a rule to the output chain also allow outgoing SSH attempts?
 
-That’s where connection states come in, which give you the capability you’d need to allow two way communication but only allow one way connections to be established. Take a look at this example, where SSH connections FROM 10.10.10.10 are permitted, but SSH connections TO 10.10.10.10 are not. However, the system is permitted to send back information over SSH as long as the session has already been established, which makes SSH communication possible between these two hosts.
+That’s where connection states come in, which provide the capability to allow two way communication but only allow one way connections to be established. In this example, SSH connections FROM 10.10.10.10 are permitted, but SSH connections TO 10.10.10.10 are not. However, the system is permitted to send back information over SSH as long as the session has already been established, which makes SSH communication possible between these two hosts.
 
 `iptables -A INPUT -p tcp --dport ssh -s 10.10.10.10 -m state --state NEW,ESTABLISHED -j ACCEPT`
 
@@ -135,7 +135,7 @@ That’s where connection states come in, which give you the capability you’d 
 
 ### Saving Changes
 
-The changes that you make to your iptables rules will be scrapped the next time that the iptables service gets restarted unless you execute a command to save the changes.  This command can differ depending on your distribution:
+The changes that are made to iptables rules will be scrapped the next time that the iptables service gets restarted unless a command to save the changes is executed.  This command can differ depending on the distribution:
 
 Ubuntu:
 
@@ -155,8 +155,8 @@ List the currently configured iptables rules:
 
 `iptables -L`
 
-Adding the -v option will give you packet and byte information, and adding -n will list everything numerically. In other words – hostnames, protocols, and networks are listed as numbers.
+Adding the -v option will provide packet and byte information, and adding -n will list everything numerically. In other words – hostnames, protocols, and networks are listed as numbers.
 
-To clear all the currently configured rules, you can issue the flush command.
+To clear all the currently configured rules, it's possible to issue the flush command.
 
 `iptables -F`
