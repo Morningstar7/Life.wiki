@@ -1,0 +1,24 @@
+# IPtables
+
+Iptables is an extremely flexible firewall utility built for Linux operating systems. 
+
+Iptables is a command-line firewall utility that uses policy chains to allow or block traffic. When a connection tries to establish itself on your system, iptables looks for a rule in its list to match it to. If it doesn’t find one, it resorts to the default action.
+
+iptables almost always comes pre-installed on any Linux distribution. To update/install it, just retrieve the iptables package:
+
+`sudo apt-get install iptables`
+
+There are GUI alternatives to iptables like Firestarter, but iptables isn’t really that hard once you have a few commands down. You want to be extremely careful when configuring iptables rules, particularly if you’re SSH’d into a server, because one wrong command can permanently lock you out until it’s manually fixed at the physical machine.
+
+## Type of chains
+
+iptables uses three different chains: input, forward, and output.
+
+**Input** – This chain is used to control the behavior for incoming connections. For example, if a user attempts to SSH into your PC/server, iptables will attempt to match the IP address and port to a rule in the input chain.
+
+**Forward** – This chain is used for incoming connections that aren’t actually being delivered locally. Think of a router – data is always being sent to it but rarely actually destined for the router itself; the data is just forwarded to its target. Unless you’re doing some kind of routing, NATing, or something else on your system that requires forwarding, you won’t even use this chain.
+
+There’s one sure-fire way to check whether or not your system uses/needs the forward chain:
+
+`iptables -L -v`
+
