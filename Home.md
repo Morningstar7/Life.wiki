@@ -5,3 +5,5 @@ Interesting tutorials:
 [SQL tutorial](https://www.w3schools.com/sql/default.asp)
 
 [Sed tutorial](http://www.grymoire.com/Unix/Sed.html#uh-0)
+
+[UML tutorial](https://www.tutorialspoint.com/uml/index.htm)
